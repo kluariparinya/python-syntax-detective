@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PYTHON SYNTAX DETECTIVE</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Tahoma", sans-serif;
+  background: #eef4ff;
+  color: #172b4d;
+}
+header {
+  background: linear-gradient(135deg,#092653,#1763b5);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+header h1 { margin: 0 0 8px; font-size: 27px; }
+header p { margin: 0; color: #dceaff; }
+.container {
+  max-width: 850px;
+  margin: 24px auto;
+  padding: 0 15px;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 23px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 20px #173b6612;
+}
+h2 { color: #1555a0; margin-top: 0; }
+input {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #cbdaf0;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 8px 0;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 15px;
+  font-family: inherit;
+  transition: .2s;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { background: #1763b5; color: white; }
+.primary:hover { background: #0d4688; }
+.secondary { background: #e6effc; color: #174e91; }
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 9px 0;
+  background: #f1f6fd;
+  border: 2px solid #dce7f5;
+  color: #172b4d;
+}
+.option:hover { border-color: #3985d6; background: #e8f2ff; }
+.option.selected { border-color: #1763b5; background: #e2efff; }
+.option.correct { border-color: #269b63; background: #e4f8ed; }
+.option.wrong { border-color: #dc5555; background: #fff0f0; }
+.progress {
+  height: 10px;
+  background: #dce7f5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: #2786dc;
+  transition: .3s;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #55708f;
+  font-size: 14px;
+}
+.code {
+  background: #10243e;
+  color: #e5efff;
+  padding: 17px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-family: Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  margin: 12px 0;
+}
+.blank {
+  display: inline-flex;
+  min-width: 100px;
+  min-height: 38px;
+  border: 2px dashed #70a4dc;
+  border-radius: 7px;
+  color: #9fcaff;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  padding: 2px 8px;
+}
+.blank.filled { border-style: solid; color: white; background: #244e7d; }
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0;
+}
+.block {
+  background: #dcecff;
+  border: 2px solid #8ab8e9;
+  color: #104b8b;
+  font-weight: bold;
+  cursor: grab;
+  user-select: none;
+}
+.block.used { opacity: .35; }
+.block.active { outline: 3px solid #f0b932; }
+.feedback {
+  display: none;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 13px;
+  line-height: 1.6;
+}
+.feedback.show { display: block; }
+.feedback.good { background: #e4f8ed; color: #17663e; }
+.feedback.bad { background: #fff0f0; color: #a52c2c; }
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+.small { color: #71849b; font-size: 13px; }
+.result { text-align: center; }
+.score {
+  font-size: 52px;
+  font-weight: bold;
+  color: #1763b5;
+  margin: 12px;
+}
+.hidden { display: none !important; }
+hr { border: 0; border-top: 1px solid #e5edf7; margin: 20px 0; }
+@media(max-width:550px) {
+  header h1 { font-size: 21px; }
+  .card { padding: 17px; }
+  .actions { flex-direction: column; }
+  .actions button { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔎 PYTHON SYNTAX DETECTIVE</h1>
+  <p>ภารกิจนักสืบพิชิตโครงสร้างภาษา Python</p>
+</header>
+
+<div class="container">
+
+  <section id="start" class="card">
+    <h2>พร้อมเริ่มภารกิจหรือยัง?</h2>
+    <p>ร่วมเป็นนักสืบ ตรวจสอบโค้ด วิเคราะห์ข้อผิดพลาด
+    และพิชิตภารกิจโครงสร้างภาษา Python</p>
+    <p><b>รายละเอียดเกม</b></p>
+    <ul>
+      <li>ทั้งหมด 10 ข้อ</li>
+      <li>ข้อ 1 มีโจทย์ย่อย 5 ข้อ</li>
+      <li>คะแนนเต็ม 14 คะแนน</li>
+      <li>ตอบคำถามให้ครบทุกข้อ</li>
+    </ul>
+    <label for="studentName">ชื่อ - นามสกุล</label>
+    <input id="studentName" placeholder="กรอกชื่อและนามสกุล">
+    <label for="studentCode">รหัสนักเรียน</label>
+    <input id="studentCode" placeholder="กรอกรหัสนักเรียน">
+    <button class="primary" onclick="startGame()">เริ่มภารกิจ</button>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="card">
+      <div class="meta">
+        <span id="questionNumber">ข้อ 1 จาก 10</span>
+        <span id="scoreNow">คะแนน 0</span>
+      </div>
+      <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+    </div>
+
+    <div id="questionCard" class="card"></div>
+  </section>
+
+  <section id="result" class="card result hidden">
+    <h2>🎉 จบภารกิจนักสืบ!</h2>
+    <p id="resultName"></p>
+    <div class="score" id="finalScore">0/14</div>
+    <h3 id="scoreOutOfTen">คะแนนเก็บ 0.00/10</h3>
+    <h3 id="resultLevel"></h3>
+    <p id="resultMessage"></p>
+    <p id="sheetStatus" class="small">กำลังเตรียมส่งคะแนน...</p>
+    <hr>
+    <div id="review"></div>
+    <button class="primary" onclick="location.reload()">เล่นอีกครั้ง</button>
+    <button class="secondary" onclick="print()">พิมพ์ผลคะแนน</button>
+  </section>
+
+</div>
+
+<script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXSYA1SSkIMMfPuWMRr7fBQr4esaKgnEBYBzts2PhQnKIQuuKi46auinsR-sy_XTMu/exec";
+
+const dragQuestions = [
+  {
+    title: "ข้อ 1.1 เติมคำสั่งเพื่อแสดงข้อความ Hello Python",
+    before: "",
+    after: '("Hello Python")',
+    blocks: ["print","input","import","if"],
+    answer: "print",
+    explain: "print() เป็นคำสั่งสำหรับแสดงข้อความหรือข้อมูลบนหน้าจอ"
+  },
+  {
+    title: "ข้อ 1.2 เติมเครื่องหมายเพื่อเขียนหมายเหตุในโปรแกรม",
+    before: "",
+    after: " นี่คือโปรแกรม Python",
+    blocks: ["#","; ",":","//"],
+    answer: "#",
+    explain: "เครื่องหมาย # ใช้เริ่มต้น Comment เพื่อเขียนหมายเหตุในโปรแกรม"
+  },
+  {
+    title: "ข้อ 1.3 เติมคำสั่งเพื่อนำ Module ชื่อ math มาใช้งาน",
+    before: "",
+    after: " math",
+    blocks: ["import","print","input","comment"],
+    answer: "import",
+    explain: "คำสั่ง import ใช้นำเข้า Module จากไฟล์หรือไลบรารีมาใช้งาน"
+  },
+  {
+    title: "ข้อ 1.4 เติมเครื่องหมายเพื่อเริ่มชุดคำสั่งภายใต้ if",
+    before: "if 10 > 5",
+    after: "\n    print('ถูกต้อง')",
+    blocks: [":","#",";","="],
+    answer: ":",
+    explain: "เครื่องหมาย : ใช้ปิดส่วนหัวของคำสั่ง if เพื่อเริ่มชุดคำสั่งที่อยู่ภายใน"
+  },
+  {
+    title: "ข้อ 1.5 เลือกบล็อกโค้ดที่ย่อหน้าได้ถูกต้อง",
+    before: "if 5 > 2:\n",
+    after: "",
+    blocks: [
+      'print("ผ่าน")',
+      '    print("ผ่าน")',
+      '# print("ผ่าน")',
+      '; print("ผ่าน")'
+    ],
+    answer: '    print("ผ่าน")',
+    explain: "คำสั่งที่อยู่ภายใน if ต้องย่อหน้าเข้าไป โดยทั่วไปนิยมเว้นวรรค 4 ช่อง"
+  }
+];
+
+const questions = [
+  {
+    title: "ข้อ 2 วิเคราะห์การทำงานของ Comment",
+    prompt: "พิจารณาโค้ดต่อไปนี้ หากรันโปรแกรมจะเกิดผลลัพธ์อย่างไร?",
+    code: '# แสดงข้อความต้อนรับ\nprint("ยินดีต้อนรับ")\n# print("สวัสดี")\nprint("เริ่มเรียน Python")',
+    options: [
+      "แสดงข้อความทั้ง 3 บรรทัด",
+      "แสดงข้อความ 2 บรรทัด คือ ยินดีต้อนรับ และ เริ่มเรียน Python",
+      "แสดงข้อความเพียง 1 บรรทัด",
+      "โปรแกรมเกิดข้อผิดพลาด"
+    ],
+    answer: 1,
+    explain: "บรรทัดที่ขึ้นต้นด้วย # เป็น Comment จึงไม่ถูกประมวลผล ส่วน print อีกสองบรรทัดจะแสดงผลตามปกติ"
+  },
+  {
+    title: "ข้อ 3 วิเคราะห์การเขียน Comment",
+    prompt: "นักเรียนต้องการเขียนหมายเหตุต่อท้ายคำสั่ง print เพื่ออธิบายว่าคำสั่งนี้ใช้แสดงข้อความ ควรเขียนแบบใด?",
+    code: 'print("Hello")',
+    options: [
+      'print("Hello") # ใช้แสดงข้อความ',
+      'print("Hello") ใช้แสดงข้อความ',
+      '# print("Hello") ใช้แสดงข้อความ',
+      'print #("Hello") ใช้แสดงข้อความ'
+    ],
+    answer: 0,
+    explain: "สามารถเขียน Comment ต่อท้ายคำสั่งได้โดยใช้ # นำหน้าข้อความหมายเหตุ"
+  },
+  {
+    title: "ข้อ 4 วิเคราะห์ Statement",
+    prompt: "พิจารณาโปรแกรมนี้ โปรแกรมจะแสดงผลอย่างไร?",
+    code: 'print("A")\nprint("B")\nprint("C")',
+    options: [
+      "แสดง A เพียงตัวเดียว",
+      "แสดง B ก่อน แล้วตามด้วย A และ C",
+      "แสดง A, B และ C ตามลำดับ",
+      "แสดง C, B และ A"
+    ],
+    answer: 2,
+    explain: "Python ทำงานตามลำดับคำสั่งจากบนลงล่าง ดังนั้นจะแสดง A ก่อน B และ C ตามลำดับ"
+  },
+  {
+    title: "ข้อ 5 นักสืบตรวจหาข้อผิดพลาด",
+    prompt: "โค้ดต่อไปนี้มีปัญหาที่จุดใด?",
+    code: 'if 10 > 5:\nprint("ถูกต้อง")',
+    options: [
+      "คำสั่ง if ไม่สามารถใช้งานได้",
+      "คำสั่ง print() ไม่ได้ย่อหน้าเข้าไป",
+      "ตัวเลข 10 มากเกินไป",
+      "ต้องใส่ # หน้า print"
+    ],
+    answer: 1,
+    explain: "คำสั่ง print ที่อยู่ภายใต้ if ต้องย่อหน้าเข้าไป เพื่อแสดงว่าเป็นส่วนหนึ่งของชุดคำสั่ง if"
+  },
+  {
+    title: "ข้อ 6 ภารกิจแก้ไข Indentation",
+    prompt: "หากต้องการให้คำสั่ง print ทั้งสองบรรทัดอยู่ภายใน if ต้องแก้ไขอย่างไร?",
+    code: 'if 8 > 3:\n    print("ข้อความที่ 1")\n  print("ข้อความที่ 2")',
+    options: [
+      "ลบคำสั่ง if ออก",
+      "ย่อหน้า print ทั้งสองบรรทัดให้ตรงกัน",
+      "เพิ่ม # หน้าทุกคำสั่ง",
+      "ลบเครื่องหมาย : ออก"
+    ],
+    answer: 1,
+    explain: "คำสั่งที่อยู่ในชุดคำสั่งระดับเดียวกันต้องย่อหน้าให้ตรงกัน"
+  },
+  {
+    title: "ข้อ 7 วิเคราะห์การนำ Module มาใช้",
+    prompt: "นักเรียนมีไฟล์ main.py และ math_tools.py ต้องการนำ Module math_tools มาใช้ใน main.py ควรใช้คำสั่งใด?",
+    code: "",
+    options: [
+      "print math_tools",
+      "input math_tools",
+      "import math_tools",
+      "comment math_tools"
+    ],
+    answer: 2,
+    explain: "คำสั่ง import ใช้นำเข้า Module เพื่อเรียกใช้งานส่วนประกอบภายใน Module นั้น"
+  },
+  {
+    title: "ข้อ 8 วิเคราะห์สาเหตุที่ข้อความไม่ปรากฏ",
+    prompt: "เหตุใดข้อความ กำลังทำงาน จึงไม่ปรากฏบนหน้าจอ?",
+    code: 'print("เริ่มต้น")\n# print("กำลังทำงาน")\nprint("เสร็จสิ้น")',
+    options: [
+      "เพราะใช้คำสั่ง print() ไม่ถูกต้อง",
+      "เพราะคำสั่งถูกเขียนเป็น Comment",
+      "เพราะ Python ไม่สามารถแสดงภาษาไทยได้",
+      "เพราะโปรแกรมทำงานไม่ครบทุกบรรทัด"
+    ],
+    answer: 1,
+    explain: "เครื่องหมาย # ทำให้ข้อความและคำสั่งที่ตามมาในบรรทัดนั้นเป็น Comment จึงไม่ถูกประมวลผล"
+  },
+  {
+    title: "ข้อ 9 วิเคราะห์ขอบเขตของชุดคำสั่ง",
+    prompt: "จากโค้ดนี้ คำสั่งใดอยู่ภายใน if และคำสั่งใดอยู่ภายนอก?",
+    code: 'if 6 > 2:\n    print("ข้อความ A")\n    print("ข้อความ B")\nprint("ข้อความ C")',
+    options: [
+      "A, B และ C อยู่ภายใน if ทั้งหมด",
+      "A และ B อยู่ภายใน if ส่วน C อยู่ภายนอก",
+      "A อยู่ภายใน if ส่วน B และ C อยู่ภายนอก",
+      "ไม่มีคำสั่งใดอยู่ภายใน if"
+    ],
+    answer: 1,
+    explain: "คำสั่ง A และ B มีการย่อหน้าอยู่ภายใน if ส่วน C ไม่ได้ย่อหน้า จึงอยู่ภายนอก if"
+  },
+  {
+    title: "ข้อ 10 ภารกิจตรวจสอบโค้ด",
+    prompt: "นักเรียนต้องการเขียนโปรแกรมตรวจสอบเงื่อนไขและแสดงข้อความเมื่อเงื่อนไขเป็นจริง ควรเลือกโค้ดใด?",
+    code: "",
+    options: [
+      'if 5 > 2:\nprint("ผ่าน")',
+      'if 5 > 2\n    print("ผ่าน")',
+      'if 5 > 2:\n    print("ผ่าน")',
+      '# if 5 > 2:\nprint("ผ่าน")'
+    ],
+    answer: 2,
+    explain: "โค้ดที่ถูกต้องต้องมีเครื่องหมาย : หลังเงื่อนไข และต้องย่อหน้าคำสั่ง print เข้าไปภายใน if"
+  }
+];
+
+let current = 0;
+let score = 0;
+let answers = [];
+let selectedBlock = null;
+let dragAnswers = Array(5).fill(null);
+let questionLocked = false;
+let student = {};
+
+function startGame() {
+  const name = document.getElementById("studentName").value.trim();
+  const code = document.getElementById("studentCode").value.trim();
+
+  if (!name || !code) {
+    alert("กรุณากรอกชื่อและรหัสนักเรียนก่อนเริ่มเกม");
+    return;
+  }
+
+  student = {name, code};
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  questionLocked = false;
+  selectedBlock = null;
+  document.getElementById("questionNumber").textContent =
+    `ข้อ ${current + 1} จาก 10`;
+  document.getElementById("scoreNow").textContent = `คะแนน ${score}`;
+  document.getElementById("progressBar").style.width =
+    `${current / 10 * 100}%`;
+
+  if (current === 0) {
+    showDragQuestion();
+  } else {
+    showChoiceQuestion();
+  }
+}
+
+function showDragQuestion() {
+  const card = document.getElementById("questionCard");
+  let html = `
+    <h2>🧩 ภารกิจที่ 1: ลากบล็อกเติมโค้ด</h2>
+    <p>ให้นักเรียนลากบล็อกคำสั่งไปวางในช่องว่างให้ถูกต้อง
+    สามารถแตะบล็อกก่อน แล้วแตะช่องว่างเพื่อวางได้เช่นกัน</p>
+    <hr>
+  `;
+
+  dragQuestions.forEach((q, i) => {
+    const chosen = dragAnswers[i];
+    html += `
+      <div style="margin-bottom:24px">
+        <b>${q.title}</b>
+        <div class="code">${escapeHtml(q.before)}
+          <span class="blank ${chosen !== null ? "filled" : ""}"
+            data-blank="${i}"
+            ondragover="allowDrop(event)"
+            ondrop="dropBlock(event,${i})"
+            onclick="placeSelected(${i})">
+            ${chosen !== null ? escapeHtml(chosen) : "วางที่นี่"}
+          </span>${escapeHtml(q.after)}
+        </div>
+        <div class="bank">
+          ${q.blocks.map((b,j) => `
+            <button class="block ${chosen === b ? "used" : ""}"
+              draggable="true"
+              ondragstart="dragBlock(event,${i},${j})"
+              onclick="selectBlock(${i},${j})"
+              id="block-${i}-${j}">${escapeHtml(b)}</button>
+          `).join("")}
+        </div>
+        <p class="small">เลือกบล็อกที่คิดว่าถูกต้อง แล้ววางลงในช่องว่าง</p>
+      </div>
+    `;
+  });
+
+  html += `
+    <div id="feedback" class="feedback"></div>
+    <div class="actions">
+      <button class="secondary" onclick="resetDrag()">ล้างคำตอบ</button>
+      <button class="primary" onclick="checkDrag()">ตรวจคำตอบ</button>
+    </div>
+  `;
+  card.innerHTML = html;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function selectBlock(qi, bi) {
+  if (questionLocked) return;
+  selectedBlock = {qi, bi};
+  document.querySelectorAll(".block").forEach(b => b.classList.remove("active"));
+  const el = document.getElementById(`block-${qi}-${bi}`);
+  if (el) el.classList.add("active");
+}
+
+function placeSelected(qi) {
+  if (!selectedBlock || selectedBlock.qi !== qi || questionLocked) return;
+  const value = dragQuestions[qi].blocks[selectedBlock.bi];
+  dragAnswers[qi] = value;
+  selectedBlock = null;
+  showDragQuestion();
+}
+
+function dragBlock(event, qi, bi) {
+  event.dataTransfer.setData("text/plain", JSON.stringify({qi,bi}));
+}
+
+function allowDrop(event) {
+  event.preventDefault();
+}
+
+function dropBlock(event, qi) {
+  event.preventDefault();
+  if (questionLocked) return;
+  try {
+    const data = JSON.parse(event.dataTransfer.getData("text/plain"));
+    if (data.qi === qi) {
+      dragAnswers[qi] = dragQuestions[qi].blocks[data.bi];
+      showDragQuestion();
+    }
+  } catch(e) {}
+}
+
+function resetDrag() {
+  if (questionLocked) return;
+  dragAnswers = Array(5).fill(null);
+  showDragQuestion();
+}
+
+function checkDrag() {
+  if (dragAnswers.some(a => a === null)) {
+    alert("กรุณาตอบโจทย์ย่อยทั้ง 5 ข้อก่อนตรวจคำตอบ");
+    return;
+  }
+
+  questionLocked = true;
+  let correct = 0;
+  let detail = "";
+
+  dragQuestions.forEach((q,i) => {
+    const ok = dragAnswers[i] === q.answer;
+    if (ok) correct++;
+    detail += `<p>${ok ? "✅" : "❌"} ${q.title}<br>
+      คำตอบที่ถูกต้อง: <b>${escapeHtml(q.answer)}</b><br>
+      ${q.explain}</p>`;
+  });
+
+  score += correct;
+  answers.push({title:"ข้อ 1 ลากบล็อกเติมโค้ด", correct, total:5});
+  document.getElementById("scoreNow").textContent = `คะแนน ${score}`;
+
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback show " + (correct === 5 ? "good" : "bad");
+  fb.innerHTML = `<b>ได้ ${correct} จาก 5 คะแนน</b>${detail}
+    <button class="primary" onclick="nextQuestion()">ไปข้อถัดไป</button>`;
+}
+
+function showChoiceQuestion() {
+  const q = questions[current - 1];
+  const card = document.getElementById("questionCard");
+
+  card.innerHTML = `
+    <h2>🔍 ${q.title}</h2>
+    <p>${q.prompt}</p>
+    ${q.code ? `<div class="code">${escapeHtml(q.code)}</div>` : ""}
+    <div id="options">
+      ${q.options.map((o,i) => `
+        <button class="option" onclick="chooseAnswer(${i})">
+          ${escapeHtml(o)}
+        </button>
+      `).join("")}
+    </div>
+    <div id="feedback" class="feedback"></div>
+  `;
+}
+
+function chooseAnswer(index) {
+  if (questionLocked) return;
+  questionLocked = true;
+
+  const q = questions[current - 1];
+  const correct = index === q.answer;
+  if (correct) score++;
+
+  answers.push({
+    title:q.title,
+    correct:correct ? 1 : 0,
+    total:1
+  });
+
+  document.querySelectorAll(".option").forEach((btn,i) => {
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add("correct");
+    if (i === index && !correct) btn.classList.add("wrong");
+  });
+
+  document.getElementById("scoreNow").textContent = `คะแนน ${score}`;
+
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = `
+    <b>${correct ? "✅ ถูกต้อง!" : "❌ ยังไม่ถูกต้อง"}</b>
+    <p>${q.explain}</p>
+    <button class="primary" onclick="nextQuestion()">
+      ${current === 9 ? "ดูผลคะแนน" : "ข้อต่อไป"}
+    </button>
+  `;
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= 10) {
+    showResult();
+  } else {
+    showQuestion();
+  }
+}
+
+async function sendScoreToSheet() {
+  const status = document.getElementById("sheetStatus");
+  const finalScore = Math.round((score / 14) * 100) / 10;
+
+  status.textContent = "กำลังส่งคะแนนไปยัง Google Sheets...";
+  status.style.color = "#55708f";
+
+  const payload = {
+    studentCode: student.code,
+    studentName: student.name,
+    rawScore: score
+  };
+
+  try {
+    // ใช้ text/plain และ no-cors เพื่อให้หน้าเกมที่เปิดจากเครื่องนักเรียน
+    // ส่งข้อมูลไปยัง Google Apps Script ได้โดยไม่ติด CORS preflight
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    // no-cors ไม่อนุญาตให้อ่านคำตอบจาก Apps Script ได้
+    // จึงแจ้งว่าส่งคำขอแล้ว และให้ตรวจสอบแถวข้อมูลในชีต
+    status.textContent =
+      `ส่งคำขอบันทึกคะแนนแล้ว (${finalScore.toFixed(2)}/10) — กรุณาตรวจสอบข้อมูลใน Google Sheets`;
+    status.style.color = "#17663e";
+  } catch (error) {
+    console.error("ส่งคะแนนไป Google Sheets ไม่สำเร็จ:", error);
+    status.textContent =
+      "ส่งคะแนนไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตและแจ้งครูผู้สอน";
+    status.style.color = "#a52c2c";
+  }
+}
+
+function showResult() {
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("progressBar").style.width = "100%";
+
+  document.getElementById("resultName").textContent =
+    `${student.name} | รหัส ${student.code}`;
+  document.getElementById("finalScore").textContent = `${score}/14`;
+
+  const scoreOutOfTen = Math.round((score / 14) * 100) / 10;
+  document.getElementById("scoreOutOfTen").textContent =
+    `คะแนนเก็บ ${scoreOutOfTen.toFixed(2)}/10`;
+
+  sendScoreToSheet();
+
+  let level = "";
+  let message = "";
+
+  if (score >= 13) {
+    level = "🏆 นักสืบยอดเยี่ยม";
+    message = "เข้าใจโครงสร้างภาษา Python และวิเคราะห์โค้ดได้ดีมาก";
+  } else if (score >= 10) {
+    level = "🌟 นักสืบฝีมือดี";
+    message = "เข้าใจเนื้อหาเป็นส่วนใหญ่ ลองทบทวนข้อที่ตอบผิด";
+  } else if (score >= 7) {
+    level = "🔎 นักสืบฝึกหัด";
+    message = "ยังมีบางหัวข้อที่ควรกลับไปทบทวน";
+  } else {
+    level = "📘 นักสืบมือใหม่";
+    message = "ควรทบทวนเนื้อหาและฝึกวิเคราะห์โค้ดเพิ่มเติม";
+  }
+
+  document.getElementById("resultLevel").textContent = level;
+  document.getElementById("resultMessage").textContent = message;
+
+  document.getElementById("review").innerHTML = `
+    <h3>สรุปผลการทำภารกิจ</h3>
+    ${answers.map(a => `
+      <p style="text-align:left">
+        ${a.title}: <b>${a.correct}/${a.total} คะแนน</b>
+      </p>
+    `).join("")}
+  `;
+}
+</script>
+</body>
+</html>
